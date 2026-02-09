@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>💌 Valentine Question</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Quicksand", sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff1f7);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 22px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d79;
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 15px 0;
+    }
+
+    button {
+      border: none;
+      padding: 10px 22px;
+      margin: 8px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+
+    .yes {
+      background: #ff4d79;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+      color: #333;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      20% { opacity: 0.7; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>💘 Hanna</h1>
+    <p>Will you be my Valentine?</p>
+
+    <button class="yes" id="yesBtn" onclick="sayYes()">Yes 💖</button>
+    <button class="no" id="noBtn" onclick="sayNo()">No</button>
+  </div>
+
+  <script>
+    const noMessages = [
+      "Are you sure?",
+      "Really sure?",
+      "Just think about it!",
+      "If no, I will be really sad.",
+      "Really really sad 😢"
+    ];
+
+    let noCount = 0;
+    let yesScale = 1;
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+
+    function sayNo() {
+      yesScale += 0.15;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      if (noCount < noMessages.length) {
+        noBtn.textContent = noMessages[noCount];
+        noCount++;
+      } else {
+        noBtn.remove();
+        yesBtn.textContent = "tinanggal ko na para mag YES kana 😌💖";
+      }
+    }
+
+    function sayYes() {
+      card.innerHTML = `
+        <h1>🥰 YAY!</h1>
+        <p>
+          You just made me really happy 💖<br><br>
+          Thank you for being my Valentine, Hanna 🌸<br>
+          I promise I’ll make it special ✨
+        </p>
+      `;
+    }
+
+    /* Floating hearts */
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
