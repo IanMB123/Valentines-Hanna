@@ -12,7 +12,6 @@
       font-family: "Quicksand", sans-serif;
       background: linear-gradient(135deg, #ffd6e8, #fff1f7);
       height: 100vh;
-      overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -21,32 +20,40 @@
     .card {
       background: white;
       padding: 30px;
-      border-radius: 22px;
+      border-radius: 24px;
       text-align: center;
-      width: 340px;
+
+      width: 95vw;        /* BIG on phones */
+      max-width: 500px;  /* clean on desktop */
+      min-height: 70vh;  /* fills screen */
+
       box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-      z-index: 2;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     h1 {
       color: #ff4d79;
-      font-size: 22px;
+      font-size: clamp(28px, 7vw, 36px); /* BIGGER title */
+      margin-bottom: 20px;
     }
 
     p {
-      font-size: 16px;
-      margin: 15px 0;
+      font-size: clamp(20px, 6vw, 26px); /* BIG question */
+      margin: 20px 0;
     }
 
     button {
       border: none;
-      padding: 10px 22px;
-      margin: 8px;
-      border-radius: 25px;
+      padding: 16px 34px; /* BIG buttons */
+      margin: 14px;
+      border-radius: 30px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: clamp(18px, 5vw, 22px);
       font-weight: bold;
-      transition: all 0.2s ease;
+      transition: all 0.25s ease;
     }
 
     .yes {
@@ -62,7 +69,7 @@
     /* Floating hearts */
     .heart {
       position: absolute;
-      font-size: 20px;
+      font-size: 24px;
       animation: float 6s linear infinite;
       opacity: 0.7;
     }
@@ -124,13 +131,11 @@
       `;
     }
 
-    /* Floating hearts */
     setInterval(() => {
       const heart = document.createElement("div");
       heart.className = "heart";
       heart.textContent = "💖";
       heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = Math.random() * 20 + 15 + "px";
       document.body.appendChild(heart);
       setTimeout(() => heart.remove(), 6000);
     }, 500);
